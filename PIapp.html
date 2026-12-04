@@ -67,13 +67,14 @@ footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 body[data-mode="client"] [data-view="client"],body[data-mode="coach"] [data-view="coach"]{display:block}
 @media(max-width:560px){.logo{font-size:1.1rem}.toggle button{padding:8px 12px}}
 .price{width:100%;border-collapse:collapse;margin-top:16px}.price td,.price th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}.price th{font:600 .85rem var(--font-head);color:var(--muted)}.tw{overflow-x:auto}
+.vids{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.vids .card{padding:12px}.vids p{margin:10px 4px 2px}.vids a{color:var(--brandtext);font-weight:500}.vid{position:relative;aspect-ratio:16/9;background:var(--surface);border-radius:8px;overflow:hidden}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body data-mode="client">
 <header><div class="wrap bar">
   <a class="logo" href="#client">PI<span>app</span></a>
   <div class="toggle" role="group" aria-label="Choose your perspective">
-    <button id="b-client" aria-pressed="true">For organisations</button>
+    <button id="b-client" aria-pressed="true">For organizations</button>
     <button id="b-coach" aria-pressed="false">For coaches</button>
   </div>
 </div></header>
@@ -81,7 +82,7 @@ body[data-mode="client"] [data-view="client"],body[data-mode="coach"] [data-view
 <!-- CLIENT -->
 <main data-view="client">
   <div class="hero"><div class="wrap">
-    <div class="eyebrow">For organisations</div>
+    <div class="eyebrow">For organizations</div>
     <h1>Face-to-face coaching for your whole team, at a fraction of the cost.</h1>
     <p class="lead">Hiring an individual coach for every manager doesn’t scale. PIapp gives every member of staff a coaching pathway, from free videos to one-to-one sessions with a coach matched to their needs.</p>
     <div class="cta"><a class="btn" href="#c-join">Get started</a><a class="btn ghost" href="#c-tiers">See the three tiers</a></div>
@@ -91,24 +92,34 @@ body[data-mode="client"] [data-view="client"],body[data-mode="coach"] [data-view
     <h2>Three tiers. Staff move up only when they need to.</h2>
     <p style="color:var(--muted);max-width:680px">Content is free. Questions and calls draw on a shared pool of credits, so you pay for coach time only when someone uses it.</p>
     <div class="grid">
-      <div class="card"><div class="n">TIER 1</div><span class="tag">Free</span><h3>Video library</h3><p>Search a library of Performance Intelligence expert-interview videos using your organisation’s own categories and terminology. Favourite, share and add notes. Free for every logged-in user.</p></div>
-      <div class="card"><div class="n">TIER 2</div><span class="tag">1 credit</span><h3>Video Q&amp;A</h3><p>Staff type a question; an AI conversation sharpens it (it doesn’t answer it). Then a coach records a short video answer, under three minutes, to watch when it suits.</p></div>
-      <div class="card top"><div class="n">TIER 3</div><span class="tag">From 3 credits</span><h3>One-to-one coaching</h3><p>Choose a coach, or accept the AI’s three suggested matches. Pick a 20, 40 or 60-minute call from the coach’s open times and get a calendar invite with the meeting link.</p></div>
+      <div class="card"><div class="n">TIER 1</div><span class="tag">Free</span><h3>Video library</h3><p>Search a library of Performance Intelligence expert-interview videos using your organization’s own categories and terminology. Favorite, share and add notes. Free for every logged-in user.</p></div>
+      <div class="card"><div class="n">TIER 2</div><span class="tag">Credits</span><h3>Video Q&amp;A</h3><p>Staff type a question; an AI conversation sharpens it (it doesn’t answer it). Then a coach records a short video answer, under three minutes, to watch when it suits.</p></div>
+      <div class="card top"><div class="n">TIER 3</div><span class="tag">Credits</span><h3>One-to-one coaching</h3><p>AI matches each staff member with the best coach from a band of coaches, based on their background and the questions they’re wrestling with. They pick a 20, 40 or 60-minute call from the coach’s open times and get a calendar invite with the meeting link.</p></div>
+    </div>
+  </div></section>
+
+  <section id="c-watch"><div class="wrap">
+    <h2>Start with the free library</h2>
+    <p style="color:var(--muted);max-width:680px">Every member of staff can watch expert interviews like these at no cost, and step up to a coach when they need more.</p>
+    <div class="grid vids">
+      <div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/kYkVqnSVNyw" title="Performance Intelligence video 1" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=kYkVqnSVNyw" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
+      <div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/D_lvvQ9cALs" title="Performance Intelligence video 2" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=D_lvvQ9cALs" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
+      <div class="card"><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/VmI1k3c5Qv4" title="Performance Intelligence video 3" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><p><a href="https://www.youtube.com/watch?v=VmI1k3c5Qv4" target="_blank" rel="noopener">Watch on YouTube</a></p></div>
     </div>
   </div></section>
 
   <section class="alt"><div class="wrap">
-    <h2>Pay per use, not per engagement</h2>
-    <p style="color:var(--muted);max-width:680px">One credit is $50. Your organisation holds the pool and every user draws on it; the default allowance is 12 credits per user before approval is needed.</p><div class="tw"><table class="price"><tr><th>Service</th><th>Credits</th><th>Your cost</th></tr><tr><td>Video Q&amp;A, one coach</td><td>1</td><td>$50</td></tr><tr><td>20-minute call</td><td>3</td><td>$150</td></tr><tr><td>40-minute call</td><td>5</td><td>$250</td></tr><tr><td>60-minute call</td><td>8</td><td>$400</td></tr></table></div><div class="compare">
+    <h2>Pay per use, and stay in control</h2>
+    <p style="color:var(--muted);max-width:680px">Questions and one-to-ones both run on credits, which makes PIapp significantly more cost effective and more flexible than hiring a coach. Your organization holds the pool and every user draws on it, and you always know where it stands.</p><ul style="color:var(--muted);max-width:680px"><li><b style="color:var(--ink)">Monthly reporting:</b> see how credits are being used across your organization.</li><li><b style="color:var(--ink)">Limits on individual spend:</b> set how many credits each person can use, and approve more when it’s justified.</li></ul><div class="compare">
       <div class="card"><h3>One dedicated coach</h3><ul><li>A long-term engagement</li><li>Usually only a few senior leaders benefit</li><li>One coach, one style</li></ul></div>
-      <div class="card top"><h3>PIapp</h3><ul><li>Coaching open to every employee</li><li>Credits spent only when used</li><li>A network of vetted coaches to match each person</li></ul></div>
+      <div class="card top"><h3>PIapp</h3><ul><li>Significantly more cost effective</li><li>Flexible: use it when and where it’s needed</li><li>A band of coaches, matched to each person’s background and the questions they’re wrestling with</li></ul></div>
     </div>
   </div></section>
 
   <section><div class="wrap">
     <h2>How it works</h2>
     <div class="ladder">
-      <div class="step"><b>1</b><div><h3>Your sponsor loads credits</h3><p>Your organisation gets a credit pool, its own categories and terminology, and a team to run it for you.</p></div></div>
+      <div class="step"><b>1</b><div><h3>Your sponsor loads credits</h3><p>Your organization gets a credit pool, its own categories and terminology, and a team to run it for you.</p></div></div>
       <div class="step"><b>2</b><div><h3>Staff start free</h3><p>Everyone can search the video library, then ask a question when they’re stuck.</p></div></div>
       <div class="step"><b>3</b><div><h3>Step up to a coach</h3><p>When someone needs more, they book a one-to-one with a vetted coach.</p></div></div>
     </div>
@@ -127,30 +138,30 @@ body[data-mode="client"] [data-view="client"],body[data-mode="coach"] [data-view
   <div class="hero"><div class="wrap">
     <div class="eyebrow">For coaches</div>
     <h1>Reach clients you’d never find on your own.</h1>
-    <p class="lead">PIapp connects you with organisations and people you couldn’t reach alone, and lets you coach the way that suits you: short video answers whenever you have a spare few minutes, and live one-to-one calls when it counts.</p>
+    <p class="lead">PIapp connects you with organizations and people you couldn’t reach alone, and lets you coach the way that suits you: short video answers whenever you have a spare few minutes, and live one-to-one calls when it counts.</p>
     <div class="cta"><a class="btn" href="#k-join">Join the coach network</a><a class="btn ghost" href="#k-flex">See how it works</a></div>
   </div></div>
 
   <section><div class="wrap">
     <h2>What you get</h2>
     <div class="grid">
-      <div class="card"><h3>Access to new clients</h3><p>Organisations bring whole teams. Coaches are network-wide, so you serve people from any client with no sales or marketing effort.</p></div>
+      <div class="card"><h3>Access to new clients</h3><p>Organizations bring whole teams. Coaches are network-wide, so you serve people from any client with no sales or marketing effort.</p></div>
       <div class="card"><h3>Flexibility</h3><p>Answer questions on your own schedule from your phone, and keep your own diary for calls: bookings come through your own Calendly.</p></div>
       <div class="card"><h3>Matched, not chased</h3><p>Users pick you, or the AI suggests you when a question fits your expertise. Every coach is vetted by the Performance Intelligence team.</p></div>
     </div>
   </div></section>
 
   <section id="k-flex"><div class="wrap">
-    <h2>From a question to a relationship</h2>
+    <h2>From video to relationship</h2>
     <div class="ladder">
-      <div class="step"><b>1</b><div><h3>Answer by video</h3><p>You’re notified of a question, record a portrait video under three minutes on your phone, and upload it in the app.</p></div></div>
-      <div class="step"><b>2</b><div><h3>Get booked</h3><p>When someone wants more, they pick one of your open times and you both get a calendar invite.</p></div></div>
-      <div class="step"><b>3</b><div><h3>Coach one to one</h3><p>Run 20, 40 or 60-minute sessions with people you’d otherwise never have met.</p></div></div>
+      <div class="step"><b>1</b><div><h3>Record videos interviewing experts</h3><p>Your interviews go into the library every user can search, so clients get to know you before they ever ask a question.</p></div></div>
+      <div class="step"><b>2</b><div><h3>Answer questions by video</h3><p>You’re notified of a question, record a portrait video under three minutes on your phone, and upload it in the app.</p></div></div>
+      <div class="step"><b>3</b><div><h3>Coach one to one</h3><p>When someone wants more, they pick one of your open times and you both get a calendar invite. You then run a 20, 40 or 60-minute session with someone you’d otherwise never have met.</p></div></div>
     </div>
   </div></section>
 
   <section class="alt" id="k-join"><!--x--><div class="wrap signup">
-    <h2>Earn per answer and per session</h2><p style="color:var(--muted)">At default rates a coach earns 20% of the credit value: $10 for each answered question and $30, $50 or $80 for a 20, 40 or 60-minute call.</p><h3 style="margin-top:24px">Join the coach network</h3>
+    <h2>Earn credits for every answer and session</h2><p style="color:var(--muted)">Every question you answer and every session you run earns you credits.</p><h3 style="margin-top:24px">Join the coach network</h3>
     <p style="color:var(--muted)">Share your email and we’ll send you details on joining.</p>
     <form onsubmit="return done(event,'ok-k')"><input type="email" required placeholder="Your email" aria-label="Your email"><button class="btn" type="submit">Apply to coach</button></form>
     <div class="ok" id="ok-k">Thanks, we’ll be in touch shortly.</div>
