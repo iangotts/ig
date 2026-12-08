@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gig Wrapped</title>
+<meta name="claude:search" content="Gig Wrapped is a spoof year-in-review for gigging bands. Enter your gigs and rehearsals, then tap through bold poster-style story cards showing miles driven, real hourly rate, rehearsal readiness and songs learnt for one night only.">
+<style>
+/* gig-poster look: flat loud colour per card, huge condensed type */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#15101c;color:#f6f0e6;font:16px/1.45 'Space Grotesk',system-ui,sans-serif;padding:16px}
+main{max-width:440px;margin:0 auto}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:2px solid currentColor;background:none;color:inherit;border-radius:99px;padding:8px 16px;font-weight:700}button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+#bars{display:flex;gap:4px;margin-bottom:8px}#bars i{flex:1;height:4px;border-radius:4px;background:#ffffff33}#bars i.on{background:#f6f0e6}
+#card{min-height:600px;border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;gap:16px;cursor:pointer;overflow-wrap:anywhere}
+#card h2{font-size:34px}#card .big{font-size:clamp(64px,22vw,112px)}#card p{margin:0}
+#card.in>*{animation:up .45s both}#card.in>*:nth-child(2){animation-delay:.12s}#card.in>*:nth-child(3){animation-delay:.24s}#card.in>*:nth-child(4){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+#card ul{margin:0;padding:0;list-style:none}#card li{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid;padding:7px 0;font-weight:700}
+#nav{display:flex;justify-content:space-between;margin:10px 0}
+#sample{font-size:13px;text-align:center;margin:0 0 8px;opacity:.8}
+</style>
+<p id="sample"></p>
+<div id="bars"></div>
+<section id="card" aria-live="polite"></section>
+<div id="nav"><button id="prev">Back</button><button id="next">Next</button></div>
+<style>
+details{margin-top:12px;border:2px solid #ffffff33;border-radius:14px;padding:12px}summary{font-weight:700;cursor:pointer}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+label{font-size:13px;display:block}label input,label select{width:100%;margin-top:2px;padding:7px;border-radius:8px;border:1px solid #ffffff44;background:#241c30;color:inherit}
+.wide{grid-column:1/-1}.gig{border-top:2px solid #ffffff22;margin-top:14px;padding-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style>
+<details id="editor"><summary>Enter your own gigs</summary>
+<div class="f" id="top"></div>
+<div id="gigs"></div>
+<div class="row"><button id="add">Add a gig</button><button id="clear">Start blank</button></div>
+<p style="font-size:13px">Hours can be decimals (0.5 = 30 min). Entries are saved only in this browser.</p>
+</details>
+</main>
+<script>
+const KEY='gigWrapped.v1';
+const G=(venue,miles,drive,loadIn,check,wait,set,loadOut,share,songs)=>({venue,miles,drive,loadIn,check,wait,set,loadOut,share,songs});
+// 14 gigs share 1,104 miles so that, with the 186-mile wedding, the average is 86
+const SAMPLE=()=>{
+const names=['The Dog & Duck',"Dave's cousin's wedding",'Village beer festival','The Railway Arms'];
+const songs=['Deep cut from Side B','The first dance, Agadoo, A song the bride hummed','Cotton Eye Joe'];
+const shares=[40,120,25,35];
+let other=0;
+const gigs=Array.from({length:15},(_,k)=>G(names[k]||'Gig '+(k+1),k==1?186:(other++<12?79:78),1.8,.5,.3,1.5,2.2,.7,shares[k]||0,songs[k]||''));
+return {sample:false,band:'The Soggy Beermats',year:2026,cur:'£',fuel:0.18,r:{count:14,onTime:9,asked:60,knew:41},gigs};
+};
+const BLANK=()=>({sample:false,band:'',year:2026,cur:'£',fuel:0.18,r:{count:0,onTime:0,asked:0,knew:0},gigs:[G('',0,0,0,0,0,0,0,0,'')]});
+let d=SAMPLE();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.gigs&&s.r)d=s}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const n=v=>Math.max(0,parseFloat(v)||0);
+function stats(){
+ const g=d.gigs.filter(x=>x.venue||n(x.miles)||n(x.share));
+ const hrs=x=>['drive','loadIn','check','wait','set','loadOut'].reduce((a,k)=>a+n(x[k]),0);
+ const sum=f=>g.reduce((a,x)=>a+f(x),0);
+ const miles=sum(x=>n(x.miles)),hours=sum(hrs),pay=sum(x=>n(x.share));
+ const songs=g.flatMap(x=>String(x.songs).split(',').map(s=>s.trim()).filter(Boolean));
+ const c=n(d.r.count),a=n(d.r.asked);
+ const onTime=c?Math.min(100,n(d.r.onTime)/c*100):null,knew=a?Math.min(100,n(d.r.knew)/a*100):null;
+ return {g,miles,hours,pay,songs,onTime,knew,
+ rate:hours?pay/hours:null,net:hours?(pay-miles*n(d.fuel))/hours:null,
+ wait:sum(x=>n(x.wait)),set:sum(x=>n(x.set)),
+ far:[...g].sort((p,q)=>n(q.miles)-n(p.miles))[0],
+ ...(d.fixed||{})};
+}
+const money=v=>v==null?'?':(v<0?'-':'')+esc(d.cur)+Math.abs(v).toFixed(2);
+const pct=v=>v==null?'?':Math.round(v)+'%';
+const num=v=>Math.round(v).toLocaleString('en-GB');
+const plural=(v,w)=>v+' '+w+(v==1?'':'s');
+function slides(){
+ const s=stats(),name=esc(d.band||'Your band');
+ const score=s.onTime!=null&&s.knew!=null?(s.onTime+s.knew)/2:null;
+ const persona=score==null?['The Mystery Member','No rehearsal data. Suspicious.']:score>=90?['The Musical Director','You have charts. In a folder. With tabs.']:score>=70?['The Solid Pro','Mostly on time. Mostly in the right key.']:score>=50?['The Intro Expert','You know how every song starts.']:['The "Is It In E?" Merchant','You will be listening to it in the car park.'];
+ const rateJoke=s.rate==null?'':s.net<0?'You paid to play. Living the dream.':s.rate<5?'A paper round pays better.':s.rate<12?'Do it for the love. Clearly.':'Careful. This is nearly a job.';
+ return [
+ ['#ff5a36','#1b0b06',`<h2>${name}</h2><div class="big">Gig<br>Wrapped<br>${esc(d.year)}</div><p><b>${plural(s.g.length,'gig')}. Some of them had an audience.</b></p><p>Tap to relive it →</p>`],
+ ['#c8f04a','#16210a',`<h2>Miles driven to get to gigs</h2><div class="big">${num(s.miles)}</div><p>Your longest trek: <b>${s.far?esc(s.far.venue||'a mystery venue'):'nowhere'}</b>, ${num(s.far?n(s.far.miles):0)} miles.</p><p>The amp has seen more of the country than you wanted.</p>`],
+ ['#6b3df5','#fff',`<h2>Hours given to the cause</h2><div class="big">${+s.hours.toFixed(1)}</div><p>Hours actually playing: <b>${+s.set.toFixed(1)}</b></p><p>Hours waiting around: <b>${+s.wait.toFixed(1)}</b>. Top genre: sitting on a flight case.</p>`],
+ ['#ffd23f','#241a00',`<h2>Your real hourly rate</h2><div class="big" style="font-size:clamp(48px,17vw,90px)">${money(s.rate)}</div><p>Your share, ${money(s.pay)}, over every hour from leaving home to getting back.</p><p>After fuel: <b>${money(s.net)}</b> an hour.<br>${rateJoke}</p>`],
+ ['#ff8fc7','#2a0718',`<h2>Rehearsal readiness</h2><ul><li><span>Turned up on time</span><span>${pct(s.onTime)}</span></li><li><span>Actually knew the songs</span><span>${pct(s.knew)}</span></li></ul><div class="big" style="font-size:44px">${persona[0]}</div><p>${persona[1]}</p>`],
+ ['#2ec4d6','#04222a',`<h2>Learnt for one gig. Never played again.</h2><div class="big">${s.songs.length}</div><ul>${s.songs.slice(0,6).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p>${s.songs.length>6?'…and '+(s.songs.length-6)+' more.':s.songs.length?'Gone, but still taking up space in your head.':'Not one. Suspiciously efficient.'}</p>`],
+ ['#f6f0e6','#15101c',`<h2>${name}<br>${esc(d.year)} Wrapped</h2><ul><li><span>Gigs</span><span>${s.g.length}</span></li><li><span>Miles</span><span>${num(s.miles)}</span></li><li><span>Hourly rate</span><span>${money(s.rate)}</span></li><li><span>On time</span><span>${pct(s.onTime)}</span></li><li><span>Knew the songs</span><span>${pct(s.knew)}</span></li><li><span>One-gig songs</span><span>${s.songs.length}</span></li></ul><p><b>Same again next year?</b> Obviously.</p><button id="copy">Copy for the band chat</button>`]];
+}
+let i=0;
+function show(anim){
+ const all=slides(),[bg,fg,html]=all[i],c=$('card');
+ c.style.background=bg;c.style.color=fg;c.classList.remove('in');c.innerHTML=html;
+ if(anim){void c.offsetWidth;c.classList.add('in')}
+ $('bars').innerHTML=all.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+ $('sample').textContent=d.sample?'Sample band with made-up numbers. Add yours below.':'';
+ $('prev').disabled=!i;$('next').textContent=i==all.length-1?'Replay':'Next';
+ const cp=$('copy');if(cp)cp.onclick=async e=>{e.stopPropagation();const s=stats();
+  const t=`${d.band||'Our band'} Gig Wrapped ${d.year}: ${s.g.length} gigs, ${num(s.miles)} miles, ${s.rate==null?'?':d.cur+s.rate.toFixed(2)}/hour, on time ${pct(s.onTime)}, knew the songs ${pct(s.knew)}, ${s.songs.length} one-gig songs.`;
+  try{await navigator.clipboard.writeText(t);cp.textContent='Copied'}catch(x){cp.textContent='Copy blocked: screenshot this card'}};
+}
+const go=k=>{const L=slides().length;i=(k+L)%L;show(true)};
+$('next').onclick=()=>go(i+1);$('prev').onclick=()=>go(i-1);
+$('card').onclick=e=>{const r=$('card').getBoundingClientRect();go(e.clientX-r.left<r.width/3?Math.max(0,i-1):i+1)};
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(i+1);if(e.key=='ArrowLeft')go(i-1)};
+function save(){d.sample=false;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}show(false)}
+function field(box,obj,key,label,type='number',wide){
+ const l=document.createElement('label');l.textContent=label;if(wide)l.className='wide';
+ const el=document.createElement('input');el.type=type;el.value=obj[key];if(type=='number'){el.min=0;el.step='any'}
+ el.oninput=()=>{obj[key]=el.value;if(!['band','year','cur'].includes(key))delete d.fixed;save()};l.append(el);box.append(l);
+}
+function form(){
+ const t=$('top');t.innerHTML='';
+ field(t,d,'band','Band name','text',true);field(t,d,'year','Year');field(t,d,'cur','Currency symbol','text');
+ field(t,d,'fuel','Fuel cost per mile');field(t,d.r,'count','Rehearsals');field(t,d.r,'onTime','Times you were on time');
+ field(t,d.r,'asked','Songs you had to prepare');field(t,d.r,'knew','Songs you actually knew');
+ const w=$('gigs');w.innerHTML='';
+ d.gigs.forEach((g,k)=>{const b=document.createElement('div');b.className='f gig';
+  field(b,g,'venue','Gig '+(k+1)+' venue','text',true);
+  [['miles','Miles, there and back'],['share','Your share of the fee'],['drive','Driving hours, both ways'],['loadIn','Load-in hours'],['check','Soundcheck hours'],['wait','Waiting hours'],['set','Playing hours'],['loadOut','Load-out hours']].forEach(([key,lab])=>field(b,g,key,lab));
+  field(b,g,'songs','Songs learnt only for this gig (commas between)','text',true);
+  const x=document.createElement('button');x.textContent='Remove gig';x.className='wide';x.onclick=()=>{d.gigs.splice(k,1);delete d.fixed;save();form()};b.append(x);w.append(b)});
+}
+$('add').onclick=()=>{d.gigs.push(G('',0,0,0,0,0,0,0,0,''));delete d.fixed;save();form()};
+let armed=false;
+$('clear').onclick=()=>{if(!armed){armed=true;$('clear').textContent='Tap again to erase all';return}armed=false;$('clear').textContent='Start blank';d=BLANK();save();form();go(0)};
+form();show(true);
+</script>
+</body>
+</html>
